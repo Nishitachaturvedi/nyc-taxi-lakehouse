@@ -11,13 +11,7 @@ resource "aws_cloudwatch_log_group" "lambda_validate" {
   retention_in_days = 7
 }
 
-/*  ── DISABLED until P21/P29 ──────────────────────────────────────────────────
-    These alarms + dashboard reference resources you build later:
-      - aws_sfn_state_machine.pipeline  created at P21 (Step Functions)
-      - aws_sns_topic.pipeline          the alert topic (P21/P29)
-    When you reach those lessons and declare them, remove the block-comment
-    markers (the opening line above and the closing one at the bottom).
-──────────────────────────────────────────────────────────────────────────────
+
 
 # ── P29: alarms (email via the pipeline SNS topic) ───────────────────────────
 # Pipeline failure: any failed Step Functions execution.
@@ -80,4 +74,4 @@ resource "aws_cloudwatch_dashboard" "main" {
     ]
   })
 }
-*/
+
